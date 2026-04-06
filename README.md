@@ -1,73 +1,24 @@
-# AutoDrive OpenEnv
+---
+title: AutoDrive RL Environment
+emoji: 🚗
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_file: app.py
+pinned: false
+---
 
-An autonomous driving RL environment with speed control, safety scoring, and event handling.
+# 🚗 AutoDrive OpenEnv
 
-## Overview
+Reinforcement Learning environment for autonomous driving with grading system.
 
-The agent controls a vehicle navigating a road. It must maintain target speed, avoid collisions, and handle random obstacle and pedestrian events.
+## Endpoints
 
-## Action space
+- `/reset`
+- `/step`
+- `/state`
+- `/docs`
 
-| Action | Effect |
-|---|---|
-| `accelerate` | Speed +2 |
-| `brake` | Speed −2 |
-| `maintain` | Speed unchanged |
+## Status
 
-## Observation space
-
-| Field | Type | Description |
-|---|---|---|
-| `speed` | float | Current vehicle speed (km/h) |
-| `target_speed` | float | Target speed to maintain |
-| `distance` | float | Distance to obstacle ahead (m) |
-| `ttc` | float | Time to collision (seconds) |
-
-## Tasks
-
-| Task | Description | max_steps |
-|---|---|---|
-| `easy` | Straight road, no obstacles | 50 |
-| `medium` | Obstacles, safe following distance | 75 |
-| `hard` | Pedestrians + emergency braking | 100 |
-
-## Reward
-
-- Step: `0.6 * speed_score + 0.3 * smoothness − overspeed_penalty`
-- Safety bonus: up to +100 per episode
-- Collision / pedestrian violation: −200 (immediate end)
-- Near miss: −0.1 per event
-
-## Baseline scores (rule-based agent)
-
-| Task | Score |
-|---|---|
-| easy | ~0.82 |
-| medium | ~0.70 |
-| hard | ~0.55 |
-
-## Docker
-
-```bash
-docker build -t autodrive .
-docker run -p 7860:7860 autodrive
-```
-
-## Inference
-
-```bash
-export HF_TOKEN=your_token
-export MODEL_NAME=Qwen/Qwen2.5-72B-Instruct
-python inference.py
-```
-
-## API endpoints
-
-| Method | Path | Description |
-|---|---|---|
-| GET | `/` | Environment info |
-| POST | `/reset` | Reset env for a task |
-| POST | `/step` | Take an action |
-| GET | `/state` | Current observation |
-| GET | `/score` | Current scores |
-| GET | `/tasks` | List available tasks |
+Running on Hugging Face Spaces 🚀
